@@ -2,19 +2,20 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { GameMode, GameState, PlayerAction, EnemyAction, Particle, FloatingText, CombatStats } from '../types/game';
 import { ENEMY_ARCHETYPES, getEnemyForWave } from '../utils/enemies';
 import { audio } from '../utils/audio';
-import { TsushimaCanvas } from './TsushimaCanvas';
-import { TsushimaHUD } from './TsushimaHUD';
+import { RoninCanvas } from './RoninCanvas';
+import { RoninHUD } from './RoninHUD';
 import { TouchControls } from './TouchControls';
 import { TitleModal } from './TitleModal';
 import { EndGameModal } from './EndGameModal';
 
-const STATS_STORAGE_KEY = 'tsushima_combat_stats_v1';
+const STATS_STORAGE_KEY = 'mistmoon_combat_stats_v1';
+const LEGACY_STATS_STORAGE_KEY = 'tsushima_combat_stats_v1';
 
-export const TsushimaGame: React.FC = () => {
+export const RoninGame: React.FC = () => {
   // Game states
   const [gameState, setGameState] = useState<GameState>('TITLE');
   const [gameMode, setGameMode] = useState<GameMode>('STORY');
-  const [isKurosawa, setIsKurosawa] = useState<boolean>(false);
+  const [isFilmMode, setIsFilmMode] = useState<boolean>(false);
   const [isMuted, setIsMuted] = useState<boolean>(false);
 
   // Match / Wave progress
@@ -22,7 +23,7 @@ export const TsushimaGame: React.FC = () => {
   const [enemyConfig, setEnemyConfig] = useState(getEnemyForWave(1, 'STORY'));
   const [stats, setStats] = useState<CombatStats>(() => {
     try {
-      const saved = localStorage.getItem(STATS_STORAGE_KEY);
+      const saved = (localStorage.getItem(STATS_STORAGE_KEY) ?? localStorage.getItem(LEGACY_STATS_STORAGE_KEY));
       if (saved) return JSON.parse(saved);
     } catch {
       // fallback
@@ -201,7 +202,7 @@ export const TsushimaGame: React.FC = () => {
           setPlayerAction('dead');
           setGameState('GAMEOVER');
           audio.playDefeat();
-          showCenterBanner('戰死對馬', 2000);
+          showCenterBanner('戰死霧月島', 2000);
           setStats((s) => ({
             ...s,
             streak: 0
@@ -445,7 +446,7 @@ export const TsushimaGame: React.FC = () => {
       slowMotionRef.current = 1.0;
     }, 450);
 
-    showCenterBanner('戰鬼姿態', 1600);
+    showCenterBanner('霧影姿態', 1600);
     setStats((s) => ({ ...s, ghostActivations: s.ghostActivations + 1 }));
   }, [gameState, resolve, isGhostMode, showCenterBanner]);
 
@@ -749,8 +750,8 @@ export const TsushimaGame: React.FC = () => {
     setCinematicLetterbox(0);
   };
 
-  const handleToggleKurosawa = () => {
-    setIsKurosawa((prev) => !prev);
+  const handleToggleFilmMode = () => {
+    setIsFilmMode((prev) => !prev);
   };
 
   const handleToggleMute = () => {
@@ -761,18 +762,18 @@ export const TsushimaGame: React.FC = () => {
   };
 
   return (
-    <div className={`min-h-screen bg-[#070608] text-slate-100 flex flex-col justify-between ${isKurosawa ? 'kurosawa-filter' : ''}`}>
+    <div className={`min-h-screen bg-[#070608] text-slate-100 flex flex-col justify-between ${isFilmMode ? 'film-filter' : ''}`}>
       {/* TOP NAV BAR - Follows strict 3-zone Top Bar Contract */}
       <header className="w-full border-b border-[#241f1a] bg-[#0c0a0e]/90 backdrop-blur-md px-4 md:px-8 py-3 flex items-center justify-between z-10">
         {/* Zone 1: Single text wordmark */}
         <span className="text-base md:text-lg font-bold font-serif tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-amber-200 to-amber-500">
-          對馬戰鬼 · 一閃
+          霧月島浪人 · 一閃
         </span>
 
         {/* Zone 2: Navigation / Info */}
         <nav className="hidden md:flex items-center gap-6 text-xs font-serif text-slate-400">
           <span className="hover:text-amber-300 transition-colors">
-            武士道 · 境井一刀流
+            武士道 · 朔月一刀流
           </span>
           <span className="text-slate-600">/</span>
           <span className="text-slate-300">
@@ -787,14 +788,14 @@ export const TsushimaGame: React.FC = () => {
         {/* Zone 3: 1-2 Primary Actions */}
         <div className="flex items-center gap-2">
           <button
-            onClick={handleToggleKurosawa}
+            onClick={handleToggleFilmMode}
             className={`px-3 py-1.5 rounded text-xs font-serif transition-all border ${
-              isKurosawa
+              isFilmMode
                 ? 'bg-neutral-200 text-black border-white font-bold shadow-sm'
                 : 'bg-black/60 text-slate-300 border-slate-700 hover:border-slate-500'
             }`}
           >
-            {isKurosawa ? '黑澤明黑白' : '彩色暮色'}
+            {isFilmMode ? '黑白電影' : '彩色暮色'}
           </button>
           <button
             onClick={handleToggleMute}
@@ -810,10 +811,10 @@ export const TsushimaGame: React.FC = () => {
       <main className="flex-1 flex flex-col items-center justify-center p-2 md:p-4 relative">
         <div className="relative w-full max-w-[1000px] mx-auto">
           {/* Canvas Viewport */}
-          <TsushimaCanvas
+          <RoninCanvas
             gameState={gameState}
             gameMode={gameMode}
-            isKurosawa={isKurosawa}
+            isFilmMode={isFilmMode}
             playerAction={playerAction}
             enemyAction={enemyAction}
             playerX={playerX}
@@ -840,7 +841,7 @@ export const TsushimaGame: React.FC = () => {
           />
 
           {/* Interactive HUD Layer */}
-          <TsushimaHUD
+          <RoninHUD
             gameState={gameState}
             playerHp={playerHp}
             playerMaxHp={playerMaxHp}
@@ -865,8 +866,8 @@ export const TsushimaGame: React.FC = () => {
           {gameState === 'TITLE' && (
             <TitleModal
               onStartGame={handleStartGame}
-              isKurosawa={isKurosawa}
-              onToggleKurosawa={handleToggleKurosawa}
+              isFilmMode={isFilmMode}
+              onToggleFilmMode={handleToggleFilmMode}
               isMuted={isMuted}
               onToggleMute={handleToggleMute}
               stats={stats}
@@ -921,7 +922,7 @@ export const TsushimaGame: React.FC = () => {
       {/* QUIET FOOTER */}
       <footer className="w-full border-t border-[#1a1715] bg-[#080709] px-4 py-2.5 flex items-center justify-between text-[11px] text-slate-500 font-serif">
         <div className="flex items-center gap-2">
-          <span>對馬戰鬼：對峙與一閃</span>
+          <span>霧月島浪人：對峙與一閃</span>
           <span>·</span>
           <span>純 Web Audio 合成音效</span>
         </div>

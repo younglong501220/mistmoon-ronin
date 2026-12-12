@@ -1,10 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import { GameMode, GameState, PlayerAction, EnemyAction, Particle, FloatingText } from '../types/game';
 
-interface TsushimaCanvasProps {
+interface RoninCanvasProps {
   gameState: GameState;
   gameMode: GameMode;
-  isKurosawa: boolean;
+  isFilmMode: boolean;
   playerAction: PlayerAction;
   enemyAction: EnemyAction;
   playerX: number;
@@ -30,9 +30,9 @@ interface TsushimaCanvasProps {
   windForce: number;
 }
 
-export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
+export const RoninCanvas: React.FC<RoninCanvasProps> = ({
   gameState,
-  isKurosawa,
+  isFilmMode,
   playerAction,
   enemyAction,
   playerX,
@@ -130,8 +130,8 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     }
 
     // 1. SKY & BACKGROUND
-    if (isKurosawa) {
-      // Kurosawa high-contrast stormy sky
+    if (isFilmMode) {
+      // Black-and-white film: high-contrast stormy sky
       const skyGrad = ctx.createLinearGradient(0, 0, 0, height);
       skyGrad.addColorStop(0, '#121212');
       skyGrad.addColorStop(0.5, '#262626');
@@ -148,7 +148,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
       ctx.fillStyle = ghostGrad;
       ctx.fillRect(0, 0, width, height);
     } else {
-      // Tsushima Golden Twilight / Crimson Sunset
+      // Golden twilight / crimson sunset
       const sunsetGrad = ctx.createLinearGradient(0, 0, 0, height);
       sunsetGrad.addColorStop(0, '#1a1829'); // Deep indigo dusk
       sunsetGrad.addColorStop(0.3, '#3d2645'); // Plum purple
@@ -166,7 +166,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
 
     ctx.beginPath();
     ctx.arc(sunX, sunY, sunRadius, 0, Math.PI * 2);
-    if (isKurosawa) {
+    if (isFilmMode) {
       ctx.fillStyle = '#ffffff';
       ctx.shadowColor = '#ffffff';
       ctx.shadowBlur = 45;
@@ -183,14 +183,14 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     ctx.shadowBlur = 0;
 
     // Distant mountain ranges (Layer 1 - distant mist)
-    ctx.fillStyle = isKurosawa ? '#202020' : isGhostMode ? '#1e0505' : '#422037';
+    ctx.fillStyle = isFilmMode ? '#202020' : isGhostMode ? '#1e0505' : '#422037';
     ctx.beginPath();
     ctx.moveTo(0, height * 0.72);
     ctx.lineTo(120, 270);
     ctx.lineTo(260, 310);
     ctx.lineTo(410, 250);
     ctx.lineTo(600, 320);
-    ctx.lineTo(820, 230); // Mount Yotei silhouette peak
+    ctx.lineTo(820, 230); // Distant volcano peak
     ctx.lineTo(1000, 300);
     ctx.lineTo(1000, height);
     ctx.lineTo(0, height);
@@ -198,7 +198,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     ctx.fill();
 
     // Distant mountain ranges (Layer 2 - closer ridge)
-    ctx.fillStyle = isKurosawa ? '#151515' : isGhostMode ? '#140202' : '#2b1424';
+    ctx.fillStyle = isFilmMode ? '#151515' : isGhostMode ? '#140202' : '#2b1424';
     ctx.beginPath();
     ctx.moveTo(0, 360);
     ctx.lineTo(180, 320);
@@ -215,7 +215,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     // Torii Gate silhouette (鳥居) in the background
     const toriiX = 490;
     const toriiY = 265;
-    ctx.fillStyle = isKurosawa ? '#0d0d0d' : isGhostMode ? '#0a0000' : '#140d16';
+    ctx.fillStyle = isFilmMode ? '#0d0d0d' : isGhostMode ? '#0a0000' : '#140d16';
     // Pillars
     ctx.fillRect(toriiX, toriiY, 14, 150);
     ctx.fillRect(toriiX + 90, toriiY, 14, 150);
@@ -238,17 +238,17 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
       ctx.fillRect(lx - 4, ly + 15, 18, 12);
       ctx.fillRect(lx - 2, ly, 14, 15);
       // Small warm candle flame in lantern
-      if (!isKurosawa) {
+      if (!isFilmMode) {
         ctx.fillStyle = '#ffaa33';
         ctx.fillRect(lx + 1, ly + 4, 8, 7);
         ctx.fillStyle = isGhostMode ? '#0a0000' : '#140d16';
       }
     });
 
-    // 3. GROUND (Hillock of Tsushima)
+    // 3. GROUND (hillock)
     const groundY = 415;
     const groundGrad = ctx.createLinearGradient(0, groundY, 0, height);
-    if (isKurosawa) {
+    if (isFilmMode) {
       groundGrad.addColorStop(0, '#101010');
       groundGrad.addColorStop(1, '#050505');
     } else if (isGhostMode) {
@@ -269,8 +269,8 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     ctx.closePath();
     ctx.fill();
 
-    // 4. GUIDING WIND TRAILS (導引之風)
-    ctx.strokeStyle = isKurosawa ? 'rgba(255, 255, 255, 0.15)' : isGhostMode ? 'rgba(255, 60, 60, 0.25)' : 'rgba(255, 245, 220, 0.22)';
+    // 4. WIND TRAILS
+    ctx.strokeStyle = isFilmMode ? 'rgba(255, 255, 255, 0.15)' : isGhostMode ? 'rgba(255, 60, 60, 0.25)' : 'rgba(255, 245, 220, 0.22)';
     ctx.lineWidth = 1.8;
     for (let w = 0; w < 4; w++) {
       const windY = 240 + w * 70 + Math.sin(t * 0.02 + w) * 20;
@@ -283,8 +283,8 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     }
 
     // 5. SWAYING PAMPAS GRASS FIELD (芒草)
-    const grassColor = isKurosawa ? '#1c1c1c' : isGhostMode ? '#260606' : '#2a1a1d';
-    const grassTipColor = isKurosawa ? '#3e3e3e' : isGhostMode ? '#521010' : '#8d6e63';
+    const grassColor = isFilmMode ? '#1c1c1c' : isGhostMode ? '#260606' : '#2a1a1d';
+    const grassTipColor = isFilmMode ? '#3e3e3e' : isGhostMode ? '#521010' : '#8d6e63';
     ctx.lineWidth = 2.2;
 
     grassBladesRef.current.forEach((blade) => {
@@ -308,9 +308,9 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     slashTrail.forEach((st) => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, st.alpha);
-      ctx.strokeStyle = isKurosawa ? '#ffffff' : st.color;
+      ctx.strokeStyle = isFilmMode ? '#ffffff' : st.color;
       ctx.lineWidth = 6;
-      ctx.shadowColor = isKurosawa ? '#ffffff' : st.color;
+      ctx.shadowColor = isFilmMode ? '#ffffff' : st.color;
       ctx.shadowBlur = 15;
 
       ctx.beginPath();
@@ -320,8 +320,8 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     });
 
     // 7. CHARACTERS
-    // Draw Jin Sakai (Player)
-    drawJinSakai(ctx, playerX, groundY, playerAction, isGhostMode, isKurosawa, t, standoffHolding);
+    // Draw the ronin (player)
+    drawRonin(ctx, playerX, groundY, playerAction, isGhostMode, isFilmMode, t, standoffHolding);
 
     // Draw Enemy
     drawEnemyCharacter(
@@ -332,7 +332,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
       enemyAttackType,
       enemyColor,
       enemyWeaponType,
-      isKurosawa,
+      isFilmMode,
       t
     );
 
@@ -340,7 +340,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     ctx.lineWidth = 3;
     for (let x = 10; x < width; x += 32) {
       const fSway = Math.sin(t * 0.05 + x) * 22;
-      ctx.strokeStyle = isKurosawa ? '#080808' : isGhostMode ? '#0d0000' : '#110b0f';
+      ctx.strokeStyle = isFilmMode ? '#080808' : isGhostMode ? '#0d0000' : '#110b0f';
       ctx.beginPath();
       ctx.moveTo(x, height);
       ctx.quadraticCurveTo(x + fSway * 0.5, height - 70, x + fSway + 15, height - 120);
@@ -358,7 +358,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
       ctx.save();
       ctx.translate(leaf.x, leaf.y);
       ctx.rotate(leaf.rot);
-      ctx.fillStyle = isKurosawa ? '#cccccc' : isGhostMode ? '#ff3b30' : leaf.color;
+      ctx.fillStyle = isFilmMode ? '#cccccc' : isGhostMode ? '#ff3b30' : leaf.color;
 
       if (leaf.type === 'maple') {
         // Japanese Red Maple leaf star shape
@@ -388,16 +388,16 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     particles.forEach((p) => {
       ctx.save();
       ctx.globalAlpha = Math.max(0, Math.min(1, p.alpha));
-      ctx.fillStyle = isKurosawa ? '#ffffff' : p.color;
+      ctx.fillStyle = isFilmMode ? '#ffffff' : p.color;
 
       if (p.shape === 'spark') {
-        ctx.shadowColor = isKurosawa ? '#ffffff' : p.color;
+        ctx.shadowColor = isFilmMode ? '#ffffff' : p.color;
         ctx.shadowBlur = 8;
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
         ctx.fill();
       } else if (p.shape === 'line') {
-        ctx.strokeStyle = isKurosawa ? '#ffffff' : p.color;
+        ctx.strokeStyle = isFilmMode ? '#ffffff' : p.color;
         ctx.lineWidth = p.size;
         ctx.beginPath();
         ctx.moveTo(p.x, p.y);
@@ -417,16 +417,16 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
       ctx.globalAlpha = Math.max(0, ft.alpha);
       ctx.font = `bold ${Math.round(22 * ft.scale)}px 'Noto Serif TC', serif`;
       ctx.textAlign = 'center';
-      ctx.shadowColor = isKurosawa ? '#000000' : ft.color;
+      ctx.shadowColor = isFilmMode ? '#000000' : ft.color;
       ctx.shadowBlur = 12;
-      ctx.fillStyle = isKurosawa ? '#ffffff' : ft.color;
+      ctx.fillStyle = isFilmMode ? '#ffffff' : ft.color;
       ctx.fillText(ft.text, ft.x, ft.y);
       ctx.restore();
     });
 
     // 12. SCREEN FLASH (White / Red / Gold)
     if (flashEffect.alpha > 0.02) {
-      ctx.fillStyle = isKurosawa
+      ctx.fillStyle = isFilmMode
         ? `rgba(255, 255, 255, ${flashEffect.alpha})`
         : flashEffect.color.includes('rgba')
         ? flashEffect.color
@@ -442,7 +442,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
       ctx.fillRect(0, height - barHeight, width, barHeight);
 
       // Gold hairline trim on letterbox
-      if (!isKurosawa) {
+      if (!isFilmMode) {
         ctx.strokeStyle = `rgba(212, 175, 55, ${0.4 * cinematicLetterbox})`;
         ctx.lineWidth = 1;
         ctx.beginPath();
@@ -457,7 +457,7 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
     ctx.restore();
   }, [
     gameState,
-    isKurosawa,
+    isFilmMode,
     playerAction,
     enemyAction,
     playerX,
@@ -484,11 +484,11 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
         height={560}
         className="w-full h-full block bg-black"
       />
-      {/* Kurosawa Vintage Film Grain Layer */}
-      {isKurosawa && (
+      {/* Vintage film grain Layer */}
+      {isFilmMode && (
         <div className="pointer-events-none absolute inset-0 film-grain opacity-40 mix-blend-overlay" />
       )}
-      {isKurosawa && (
+      {isFilmMode && (
         <div className="pointer-events-none absolute inset-0 animate-film-scratch border-l border-white/10" />
       )}
     </div>
@@ -496,15 +496,15 @@ export const TsushimaCanvas: React.FC<TsushimaCanvasProps> = ({
 };
 
 /**
- * Procedural Render for Jin Sakai (境井仁)
+ * Procedural render for the ronin Saku (浪人 朔)
  */
-function drawJinSakai(
+function drawRonin(
   ctx: CanvasRenderingContext2D,
   x: number,
   groundY: number,
   action: PlayerAction,
   isGhost: boolean,
-  isKurosawa: boolean,
+  isFilmMode: boolean,
   t: number,
   standoffHolding: boolean
 ) {
@@ -512,12 +512,12 @@ function drawJinSakai(
   const y = groundY - 88; // Standing feet at ground
   ctx.translate(x, y);
 
-  // Ghost Stance Fiery Crimson Aura
+  // Mist stance aura
   if (isGhost) {
     ctx.save();
-    ctx.shadowColor = '#ff1111';
+    ctx.shadowColor = '#5eead4';
     ctx.shadowBlur = 30;
-    ctx.fillStyle = 'rgba(255, 0, 0, 0.2)';
+    ctx.fillStyle = 'rgba(94, 234, 212, 0.2)';
     ctx.beginPath();
     ctx.arc(0, 35, 45, 0, Math.PI * 2);
     ctx.fill();
@@ -532,7 +532,7 @@ function drawJinSakai(
 
   // 1. Cape & Sashimono (陣羽織 / 披風)
   const capeSway = Math.sin(t * 0.12) * 8 + (action === 'dodge' ? -25 : 0);
-  ctx.fillStyle = isKurosawa ? '#1c1c1c' : isGhost ? '#5c0000' : '#171d24';
+  ctx.fillStyle = isFilmMode ? '#1c1c1c' : isGhost ? '#134e4a' : '#2b2f36';
   ctx.beginPath();
   ctx.moveTo(-12, 18);
   ctx.quadraticCurveTo(-38 + capeSway, 45, -30 + capeSway * 1.3, 85);
@@ -542,7 +542,7 @@ function drawJinSakai(
   ctx.fill();
 
   // 2. Legs / Hakama Pants (袴)
-  ctx.fillStyle = isKurosawa ? '#262626' : '#1f2429';
+  ctx.fillStyle = isFilmMode ? '#262626' : '#1f2429';
   if (action === 'dodge') {
     // Low sliding legs
     ctx.fillRect(-22, 60, 16, 25);
@@ -558,52 +558,68 @@ function drawJinSakai(
   }
 
   // Shin guards (脛當 Suneate)
-  ctx.fillStyle = isKurosawa ? '#404040' : '#3d3024';
+  ctx.fillStyle = isFilmMode ? '#404040' : '#3d3024';
   ctx.fillRect(-15, 68, 14, 18);
   ctx.fillRect(3, 68, 14, 18);
 
-  // 3. Torso Armor (胴 Do)
-  ctx.fillStyle = isKurosawa ? '#181818' : isGhost ? '#260404' : '#121417';
+  // 3. Torso: indigo haori jacket over a pale kimono
+  ctx.fillStyle = isFilmMode ? '#2a2a2a' : isGhost ? '#0f3b3a' : '#1e3a5f';
   ctx.fillRect(-14, 16, 28, 38);
-
-  // Golden Sakai Clan cords & trim
-  ctx.strokeStyle = isKurosawa ? '#aaaaaa' : '#d4af37';
-  ctx.lineWidth = 1.5;
+  ctx.fillStyle = isFilmMode ? '#d4d4d4' : '#e7e2d6';
   ctx.beginPath();
-  ctx.moveTo(-14, 25);
-  ctx.lineTo(14, 25);
-  ctx.moveTo(-14, 38);
-  ctx.lineTo(14, 38);
+  ctx.moveTo(-4, 16);
+  ctx.lineTo(0, 30);
+  ctx.lineTo(4, 16);
+  ctx.closePath();
+  ctx.fill();
+  // Rope sash
+  ctx.fillStyle = isFilmMode ? '#9a9a9a' : '#b45309';
+  ctx.fillRect(-14, 40, 28, 4);
+  // Crescent-moon crest on the sleeve
+  ctx.fillStyle = isFilmMode ? '#ffffff' : '#f8fafc';
+  ctx.beginPath();
+  ctx.arc(-6, 26, 4, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = isFilmMode ? '#2a2a2a' : isGhost ? '#0f3b3a' : '#1e3a5f';
+  ctx.beginPath();
+  ctx.arc(-4.5, 25, 3.4, 0, Math.PI * 2);
+  ctx.fill();
+
+  // 4. Head: bare face under a wide straw kasa hat
+  ctx.fillStyle = isFilmMode ? '#bdbdbd' : '#e0b48a';
+  ctx.beginPath();
+  ctx.arc(2, 8, 10, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#111111';
+  ctx.fillRect(5, 7, 3, 2);
+  // Short stubble/jaw shadow
+  ctx.fillStyle = 'rgba(0,0,0,0.25)';
+  ctx.fillRect(-2, 13, 10, 3);
+  // Straw kasa hat (wide cone)
+  ctx.fillStyle = isFilmMode ? '#8a8a8a' : '#c9a35a';
+  ctx.beginPath();
+  ctx.moveTo(-22, 2);
+  ctx.lineTo(2, -14);
+  ctx.lineTo(26, 2);
+  ctx.quadraticCurveTo(2, 6, -22, 2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.strokeStyle = isFilmMode ? '#5a5a5a' : '#8a6a2e';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(-12, -4);
+  ctx.lineTo(2, -14);
+  ctx.moveTo(14, -4);
+  ctx.lineTo(2, -14);
   ctx.stroke();
-
-  // Sakai Clan Crest on chest (Small crossed blades circle)
-  ctx.fillStyle = isKurosawa ? '#ffffff' : '#ffd700';
-  ctx.beginPath();
-  ctx.arc(0, 28, 4, 0, Math.PI * 2);
-  ctx.fill();
-
-  // 4. Head & Helmet/Mask (兜與戰鬼面具)
-  ctx.fillStyle = '#0a0a0d';
-  ctx.beginPath();
-  ctx.arc(2, 6, 13, 0, Math.PI * 2);
-  ctx.fill();
-
-  // Ghost Mask (Mempo 面頰)
-  ctx.fillStyle = isKurosawa ? '#eeeeee' : isGhost ? '#880000' : '#d4af37';
-  ctx.beginPath();
-  ctx.arc(6, 9, 7, -0.2, Math.PI * 0.7);
-  ctx.fill();
-
-  // Headband (額當 / 鉢巻 Hachimaki) with tails fluttering behind
-  ctx.fillStyle = isKurosawa ? '#ffffff' : '#ffffff';
-  ctx.fillRect(-8, 0, 18, 4);
+  // Hat cord tails flutter behind
   const headSway = Math.sin(t * 0.15) * 6;
+  ctx.strokeStyle = isFilmMode ? '#cfcfcf' : isGhost ? '#5eead4' : '#7c2d12';
+  ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(-8, 2);
-  ctx.quadraticCurveTo(-26, 6 + headSway, -32, 14 + headSway);
-  ctx.lineTo(-30, 18 + headSway);
-  ctx.quadraticCurveTo(-24, 10 + headSway, -8, 5);
-  ctx.fill();
+  ctx.moveTo(-6, 14);
+  ctx.quadraticCurveTo(-22, 18 + headSway, -30, 26 + headSway);
+  ctx.stroke();
 
   // 5. Arms & Katana (武士刀與架勢)
   ctx.strokeStyle = '#ffffff';
@@ -612,7 +628,7 @@ function drawJinSakai(
   if (action === 'standoff_ready' || standoffHolding) {
     // 居合拔刀術架勢：左手按鞘，右手撫刀柄，目光如電
     // Scabbard (Saya 刀鞘)
-    ctx.strokeStyle = isKurosawa ? '#333333' : '#221914';
+    ctx.strokeStyle = isFilmMode ? '#333333' : '#221914';
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.moveTo(-14, 38);
@@ -620,7 +636,7 @@ function drawJinSakai(
     ctx.stroke();
 
     // Right Arm hovering on Katana Hilt
-    ctx.strokeStyle = isKurosawa ? '#999999' : '#d4af37';
+    ctx.strokeStyle = isFilmMode ? '#999999' : '#d4af37';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(-4, 24);
@@ -634,9 +650,9 @@ function drawJinSakai(
     ctx.fill();
   } else if (action === 'attack1' || action === 'attack2' || action === 'attack3' || action === 'standoff_slash') {
     // Dynamic slash pose with glowing blade
-    ctx.strokeStyle = isKurosawa ? '#ffffff' : '#ffffff';
+    ctx.strokeStyle = isFilmMode ? '#ffffff' : '#ffffff';
     ctx.lineWidth = 3.5;
-    ctx.shadowColor = isKurosawa ? '#ffffff' : '#ffea75';
+    ctx.shadowColor = isFilmMode ? '#ffffff' : '#ffea75';
     ctx.shadowBlur = 15;
     ctx.beginPath();
     ctx.moveTo(8, 22);
@@ -645,11 +661,11 @@ function drawJinSakai(
     ctx.shadowBlur = 0;
 
     // Golden Hilt & Tsuba
-    ctx.fillStyle = isKurosawa ? '#999999' : '#d4af37';
+    ctx.fillStyle = isFilmMode ? '#999999' : '#d4af37';
     ctx.fillRect(6, 20, 6, 6);
   } else if (action === 'parry' || action === 'perfect_counter') {
     // 豎刀格擋姿態 (Vertical Katana Block)
-    ctx.strokeStyle = isKurosawa ? '#ffffff' : '#e2e8f0';
+    ctx.strokeStyle = isFilmMode ? '#ffffff' : '#e2e8f0';
     ctx.lineWidth = 3.5;
     ctx.shadowColor = '#d4af37';
     ctx.shadowBlur = 10;
@@ -679,7 +695,7 @@ function drawJinSakai(
     ctx.stroke();
   } else {
     // 默認備戰步態 (Ready Stance)
-    ctx.strokeStyle = isKurosawa ? '#cccccc' : '#ffffff';
+    ctx.strokeStyle = isFilmMode ? '#cccccc' : '#ffffff';
     ctx.lineWidth = 3;
     ctx.beginPath();
     ctx.moveTo(4, 30);
@@ -687,7 +703,7 @@ function drawJinSakai(
     ctx.stroke();
 
     // Hilt
-    ctx.fillStyle = isKurosawa ? '#888888' : '#d4af37';
+    ctx.fillStyle = isFilmMode ? '#888888' : '#d4af37';
     ctx.fillRect(2, 28, 5, 5);
   }
 
@@ -705,7 +721,7 @@ function drawEnemyCharacter(
   attackType: 'normal' | 'unblockable',
   color: string,
   weaponType: 'sabre' | 'spear' | 'nodachi' | 'axe' | 'twin_blades',
-  isKurosawa: boolean,
+  isFilmMode: boolean,
   t: number
 ) {
   ctx.save();
@@ -738,7 +754,7 @@ function drawEnemyCharacter(
   ctx.fill();
 
   // 1. Heavy Cloak / Robes
-  ctx.fillStyle = isKurosawa ? '#2b2b2b' : color;
+  ctx.fillStyle = isFilmMode ? '#2b2b2b' : color;
   ctx.beginPath();
   ctx.moveTo(14, 25);
   ctx.quadraticCurveTo(34 + Math.sin(t * 0.1) * 6, 55, 26, 88);
@@ -748,7 +764,7 @@ function drawEnemyCharacter(
   ctx.fill();
 
   // 2. Heavy Legs & Boots
-  ctx.fillStyle = isKurosawa ? '#181818' : '#1f1b19';
+  ctx.fillStyle = isFilmMode ? '#181818' : '#1f1b19';
   if (action === 'parried_stagger') {
     // Staggered off-balance stance
     ctx.fillRect(-24, 60, 18, 34);
@@ -759,20 +775,20 @@ function drawEnemyCharacter(
   }
 
   // 3. Armor Torso
-  ctx.fillStyle = isKurosawa ? '#333333' : '#362925';
+  ctx.fillStyle = isFilmMode ? '#333333' : '#362925';
   ctx.fillRect(-18, 20, 36, 42);
 
   // Chest plate studs & rivets
-  ctx.fillStyle = isKurosawa ? '#777777' : '#9c7a52';
+  ctx.fillStyle = isFilmMode ? '#777777' : '#9c7a52';
   for (let r = 0; r < 3; r++) {
     ctx.fillRect(-12 + r * 10, 28, 5, 5);
     ctx.fillRect(-12 + r * 10, 42, 5, 5);
   }
 
-  // 4. Headwear (Mongol Fur Helmet / Straw Hat)
+  // 4. Headwear (raider helmet / straw hat)
   if (weaponType === 'nodachi') {
     // Straw Hat Ronin (笠鬼)
-    ctx.fillStyle = isKurosawa ? '#666666' : '#8d6e63';
+    ctx.fillStyle = isFilmMode ? '#666666' : '#8d6e63';
     ctx.beginPath();
     ctx.moveTo(-32, 10);
     ctx.lineTo(32, 10);
@@ -785,14 +801,14 @@ function drawEnemyCharacter(
     ctx.arc(0, 12, 10, 0, Math.PI * 2);
     ctx.fill();
   } else {
-    // Mongol War Helmet with Red Plume
-    ctx.fillStyle = isKurosawa ? '#222222' : '#282422';
+    // Raider war helmet with red plume
+    ctx.fillStyle = isFilmMode ? '#222222' : '#282422';
     ctx.beginPath();
     ctx.arc(0, 8, 14, 0, Math.PI * 2);
     ctx.fill();
 
-    // Red Horsehair plume (蒙古盔纓)
-    ctx.fillStyle = isKurosawa ? '#999999' : '#dc2626';
+    // Red horsehair plume
+    ctx.fillStyle = isFilmMode ? '#999999' : '#dc2626';
     ctx.beginPath();
     ctx.moveTo(-3, -6);
     ctx.lineTo(3, -6);
@@ -802,14 +818,14 @@ function drawEnemyCharacter(
     ctx.fill();
 
     // Helmet Spire
-    ctx.fillStyle = isKurosawa ? '#aaaaaa' : '#d4af37';
+    ctx.fillStyle = isFilmMode ? '#aaaaaa' : '#d4af37';
     ctx.fillRect(-2, -12, 4, 8);
   }
 
   // 5. Enemy Weapon
   ctx.save();
   ctx.lineWidth = 3.5;
-  ctx.strokeStyle = isKurosawa ? '#cccccc' : '#e5e7eb';
+  ctx.strokeStyle = isFilmMode ? '#cccccc' : '#e5e7eb';
 
   if (action === 'standoff_feint') {
     // 假動作虛晃抽動 (Feint twitch)
@@ -826,7 +842,7 @@ function drawEnemyCharacter(
   }
 
   if (weaponType === 'spear') {
-    // Long Mongol Spear (長矛)
+    // Long spear (長矛)
     ctx.strokeStyle = '#5a3d28';
     ctx.lineWidth = 4;
     ctx.beginPath();
@@ -854,7 +870,7 @@ function drawEnemyCharacter(
     ctx.stroke();
 
     // Curved crescent axe head
-    ctx.fillStyle = isKurosawa ? '#dddddd' : '#94a3b8';
+    ctx.fillStyle = isFilmMode ? '#dddddd' : '#94a3b8';
     ctx.beginPath();
     ctx.arc(-35, -25, 24, -Math.PI * 0.75, Math.PI * 0.25);
     ctx.lineTo(-35, -25);
@@ -870,7 +886,7 @@ function drawEnemyCharacter(
     ctx.lineTo(-45, 15);
     ctx.stroke();
   } else {
-    // Curved Mongol Sabre / Nodachi
+    // Curved sabre / nodachi
     ctx.beginPath();
     ctx.moveTo(8, 35);
     ctx.quadraticCurveTo(-15, 10, -42, -15);

@@ -1,7 +1,7 @@
 import React from 'react';
 import { GameState, EnemyTypeConfig } from '../types/game';
 
-interface TsushimaHUDProps {
+interface RoninHUDProps {
   gameState: GameState;
   playerHp: number;
   playerMaxHp: number;
@@ -22,7 +22,7 @@ interface TsushimaHUDProps {
   dojoFeedback?: { text: string; sub: string; color: string } | null;
 }
 
-export const TsushimaHUD: React.FC<TsushimaHUDProps> = ({
+export const RoninHUD: React.FC<RoninHUDProps> = ({
   gameState,
   playerHp,
   playerMaxHp,
@@ -56,10 +56,10 @@ export const TsushimaHUD: React.FC<TsushimaHUDProps> = ({
           <div className="flex flex-col gap-1.5 max-w-[280px]">
             <div className="flex items-center gap-2">
               <span className="text-xs tracking-[0.2em] text-[#d4af37] font-serif font-bold uppercase">
-                境井仁
+                浪人 朔
               </span>
               <span className="text-[10px] tracking-wider text-slate-400">
-                JIN SAKAI
+                RONIN SAKU
               </span>
               {streak > 1 && (
                 <span className="text-[11px] font-cinzel text-amber-400 bg-black/60 px-1.5 py-0.5 border border-amber-500/40 rounded">
@@ -105,14 +105,14 @@ export const TsushimaHUD: React.FC<TsushimaHUDProps> = ({
               {/* Ghost Stance Ready Badge */}
               {resolve >= 3 && !isGhostMode && gameState === 'COMBAT' && (
                 <span className="text-[10px] font-bold text-red-400 animate-pulse tracking-widest pl-1">
-                  [R] 戰鬼覺醒
+                  [R] 霧影覺醒
                 </span>
               )}
 
               {/* Active Ghost Mode Timer */}
               {isGhostMode && (
                 <span className="text-[10px] font-bold text-red-500 animate-ping tracking-widest pl-1">
-                  戰鬼姿態 ({Math.ceil(ghostTimer / 60)}s)
+                  霧影姿態 ({Math.ceil(ghostTimer / 60)}s)
                 </span>
               )}
             </div>
@@ -239,11 +239,11 @@ export const TsushimaHUD: React.FC<TsushimaHUDProps> = ({
               <kbd className="px-1.5 py-0.5 bg-neutral-800 border border-neutral-600 rounded text-slate-200 font-mono text-[10px] mr-1">
                 R
               </kbd>
-              戰鬼姿態
+              霧影姿態
             </span>
           </div>
           <div className="text-right text-[10px] text-slate-500 font-cinzel">
-            GHOST OF TSUSHIMA · WEB
+            MISTMOON RONIN · WEB
           </div>
         </div>
       )}

@@ -1,9 +1,9 @@
 /**
- * Web Audio API Procedural Sound Engine for Ghost of Tsushima Web Game
+ * Web Audio API Procedural Sound Engine for Mistmoon Ronin Game
  * 100% synthesized - zero external audio asset dependencies.
  */
 
-class TsushimaSoundEngine {
+class MistmoonSoundEngine {
   private ctx: AudioContext | null = null;
   private isMuted: boolean = false;
   private volume: number = 0.85;
@@ -426,4 +426,4 @@ class TsushimaSoundEngine {
   }
 }
 
-export const audio = new TsushimaSoundEngine();
+export const audio = new MistmoonSoundEngine();

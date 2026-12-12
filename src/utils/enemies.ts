@@ -3,7 +3,7 @@ import { EnemyTypeConfig } from '../types/game';
 export const ENEMY_ARCHETYPES: EnemyTypeConfig[] = [
   {
     id: 'scout',
-    name: '蒙古斥候兵',
+    name: '赤帆海寇斥候',
     title: '第一幕 · 沿海哨兵',
     hp: 80,
     posture: 50,
@@ -17,7 +17,7 @@ export const ENEMY_ARCHETYPES: EnemyTypeConfig[] = [
   },
   {
     id: 'centurion',
-    name: '蒙古百夫長',
+    name: '赤帆海寇隊長',
     title: '第二幕 · 鐵甲先鋒',
     hp: 130,
     posture: 90,
@@ -27,7 +27,7 @@ export const ENEMY_ARCHETYPES: EnemyTypeConfig[] = [
     attackInterval: 70,
     color: '#4a2522',
     weaponType: 'spear',
-    desc: '身著重甲的蒙古將校，精於長槍刺擊，對峙時會以吼聲與抽搐假動作誘騙對手。'
+    desc: '身著重甲的海寇隊長，精於長槍刺擊，對峙時會以吼聲與抽搐假動作誘騙對手。'
   },
   {
     id: 'ronin',
@@ -41,11 +41,11 @@ export const ENEMY_ARCHETYPES: EnemyTypeConfig[] = [
     attackInterval: 55,
     color: '#2d3748',
     weaponType: 'nodachi',
-    desc: '為求生計背棄對馬的笠鬼劍豪，精通居合拔刀術，對峙時可能連續虛晃兩次！'
+    desc: '為求生計背棄霧月島的笠鬼劍豪，精通居合拔刀術，對峙時可能連續虛晃兩次！'
   },
   {
     id: 'brute',
-    name: '蒙古巨斧狂戰士',
+    name: '赤帆巨斧狂戰士',
     title: '第四幕 · 開山破陣',
     hp: 260,
     posture: 160,
@@ -59,8 +59,8 @@ export const ENEMY_ARCHETYPES: EnemyTypeConfig[] = [
   },
   {
     id: 'general',
-    name: '萬夫長 · 巴圖爾',
-    title: '最終幕 · 赫通汗親衛領袖',
+    name: '海寇首領 · 黑鯨',
+    title: '最終幕 · 赤帆艦隊首領',
     hp: 350,
     posture: 220,
     speed: 1.35,
@@ -69,7 +69,7 @@ export const ENEMY_ARCHETYPES: EnemyTypeConfig[] = [
     attackInterval: 48,
     color: '#8b0000',
     weaponType: 'twin_blades',
-    desc: '草原精銳軍團指揮官，雙刀流攻守兼備，破防架勢極難撼動，考驗極限完美招架。'
+    desc: '赤帆艦隊的首領，雙刀流攻守兼備，破防架勢極難撼動，考驗極限完美招架。'
   }
 ];
 

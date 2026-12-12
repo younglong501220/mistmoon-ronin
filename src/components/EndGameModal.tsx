@@ -28,11 +28,11 @@ export const EndGameModal: React.FC<EndGameModalProps> = ({
   // Samurai rank evaluation
   let samuraiRank = '孤勇劍士';
   if (stats.perfectParries >= 5 && stats.standoffKills >= 3) {
-    samuraiRank = '戰鬼修羅 (LEGENDARY GHOST)';
+    samuraiRank = '霧影劍聖 (LEGENDARY MIST)';
   } else if (stats.perfectParries >= 3 || stats.standoffKills >= 2) {
-    samuraiRank = '境井一刀流宗師 (SAKAI SWORDMASTER)';
+    samuraiRank = '朔月一刀流宗師 (CRESCENT SWORDMASTER)';
   } else if (stats.kills >= 3) {
-    samuraiRank = '對馬英傑 (HERO OF TSUSHIMA)';
+    samuraiRank = '霧月島英傑 (HERO OF MISTMOON)';
   }
 
   return (
@@ -57,13 +57,13 @@ export const EndGameModal: React.FC<EndGameModalProps> = ({
               : 'text-red-500'
           }`}
         >
-          {isVictory ? (isFinalStoryVictory ? '光復對馬 · 全勝' : '戰鬼得勝') : '戰死對馬'}
+          {isVictory ? (isFinalStoryVictory ? '守住霧月島 · 全勝' : '霧影得勝') : '戰死霧月島'}
         </h2>
 
         <p className="text-xs md:text-sm text-slate-400 font-serif tracking-widest mb-4">
           {isVictory
             ? isFinalStoryVictory
-              ? '蒙古主將全數伏誅，境井家威名永載青史'
+              ? '赤帆海寇全數擊退，浪人朔的名字在島上傳頌'
               : `已肅清第 ${wave - 1} 幕敵軍 · 鋒芒震懾草木`
             : '武士之魂，隨風消逝於金色落葉之間'}
         </p>

@@ -3,9 +3,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import { TsushimaGame } from './components/TsushimaGame';
+import { RoninGame } from './components/RoninGame';
 
 export default function App() {
-  return <TsushimaGame />;
+  return <RoninGame />;
 }
 

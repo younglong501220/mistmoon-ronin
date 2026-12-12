@@ -1,11 +1,11 @@
 import React from 'react';
 import { GameMode, CombatStats } from '../types/game';
-import crestImg from '../assets/images/tsushima_crest_mon_1790694531366.jpg';
+import crestImg from '../assets/images/mistmoon_crest.jpg';
 
 interface TitleModalProps {
   onStartGame: (mode: GameMode) => void;
-  isKurosawa: boolean;
-  onToggleKurosawa: () => void;
+  isFilmMode: boolean;
+  onToggleFilmMode: () => void;
   isMuted: boolean;
   onToggleMute: () => void;
   stats: CombatStats;
@@ -13,8 +13,8 @@ interface TitleModalProps {
 
 export const TitleModal: React.FC<TitleModalProps> = ({
   onStartGame,
-  isKurosawa,
-  onToggleKurosawa,
+  isFilmMode,
+  onToggleFilmMode,
   isMuted,
   onToggleMute,
   stats
@@ -26,7 +26,7 @@ export const TitleModal: React.FC<TitleModalProps> = ({
         <div className="relative mb-3 flex items-center justify-center">
           <img
             src={crestImg}
-            alt="Sakai Clan Crest"
+            alt="Mistmoon crest"
             className="w-16 h-16 rounded-full border border-amber-500/40 shadow-[0_0_20px_rgba(212,175,55,0.3)] object-cover"
             referrerPolicy="no-referrer"
           />
@@ -35,13 +35,13 @@ export const TitleModal: React.FC<TitleModalProps> = ({
         {/* Title */}
         <div className="flex flex-col items-center gap-1 mb-2">
           <span className="text-xs md:text-sm font-serif tracking-[0.4em] text-amber-400/90 uppercase">
-            Ghost of Tsushima Web
+            Mistmoon Ronin
           </span>
           <h1 className="text-3xl md:text-5xl font-black font-serif tracking-[0.2em] text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-300 to-amber-500 drop-shadow-[0_2px_15px_rgba(212,175,55,0.5)]">
-            對馬戰鬼：對峙與一閃
+            霧月島浪人：對峙與一閃
           </h1>
           <p className="text-xs md:text-sm text-slate-400 font-serif tracking-widest mt-1 max-w-md">
-            拔刀蓄勢·一閃制敵·金鐵交鳴·黑澤明電影風格武士決鬥
+            拔刀蓄勢·一閃制敵·金鐵交鳴·黑白時代劇風格武士決鬥
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export const TitleModal: React.FC<TitleModalProps> = ({
           >
             劇情對決 (STORY)
             <span className="block text-[10px] font-normal text-amber-200/70 tracking-normal mt-0.5">
-              五幕史詩交鋒 · 斬落蒙古百夫長至敵將
+              五幕史詩交鋒 · 斬落赤帆海寇隊長至敵將
             </span>
           </button>
 
@@ -112,11 +112,11 @@ export const TitleModal: React.FC<TitleModalProps> = ({
 
           <div className="bg-black/50 border border-amber-800/40 p-2.5 rounded">
             <div className="text-amber-300 font-bold text-xs font-serif flex items-center justify-between">
-              <span>決意與戰鬼</span>
+              <span>決意與霧影</span>
               <kbd className="text-[10px] font-mono bg-neutral-800 px-1 py-0.5 rounded text-slate-300">Q / R</kbd>
             </div>
             <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-              按 Q 消耗 1 格決意太鼓療傷；集滿 3 格按 R 踏入<span className="text-red-400">戰鬼姿態</span>，以極速收割敵軍！
+              按 Q 消耗 1 格決意太鼓療傷；集滿 3 格按 R 踏入<span className="text-red-400">霧影姿態</span>，以極速收割敵軍！
             </p>
           </div>
         </div>
@@ -135,14 +135,14 @@ export const TitleModal: React.FC<TitleModalProps> = ({
           {/* Style & sound toggles */}
           <div className="flex items-center gap-2">
             <button
-              onClick={onToggleKurosawa}
+              onClick={onToggleFilmMode}
               className={`px-2.5 py-1 rounded border text-xs font-serif transition-colors ${
-                isKurosawa
+                isFilmMode
                   ? 'bg-neutral-100 text-black border-white font-bold'
                   : 'bg-black/60 text-slate-300 border-slate-700 hover:border-slate-500'
               }`}
             >
-              {isKurosawa ? '● 黑澤明黑白模式' : '○ 彩色暮色模式'}
+              {isFilmMode ? '● 黑白電影模式' : '○ 彩色暮色模式'}
             </button>
             <button
               onClick={onToggleMute}

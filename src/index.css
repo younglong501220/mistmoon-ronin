@@ -18,8 +18,8 @@
   font-family: 'Cinzel Decorative', 'Noto Serif TC', serif;
 }
 
-/* Kurosawa Vintage Film Grain Effect */
-.kurosawa-filter {
+/* Vintage film grain Effect */
+.film-filter {
   filter: grayscale(100%) contrast(140%) brightness(95%);
 }
 
